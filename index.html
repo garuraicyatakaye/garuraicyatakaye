@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Garura Icyatakaye</title>
+<style>
+body {font-family: Arial; margin:0; background:#f4f4f4;}
+header {background:#008000; color:white; padding:20px; text-align:center;}
+nav {background:#222; padding:10px; text-align:center;}
+nav a {color:white; margin:10px; text-decoration:none; font-weight:bold;}
+.container {width:80%; margin:auto; padding:20px; background:white; margin-top:20px;}
+h2 {color:#008000;}
+footer {background:#222; color:white; text-align:center; padding:10px; margin-top:20px;}
+iframe {width:100%; height:600px; border:none;}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Garura Icyatakaye</h1>
+<p>Dufasha abantu kubona ibyabo byatakaye</p>
+</header>
+
+<nav>
+<a href="#about">Home</a>
+<a href="#report">Report Item</a>
+<a href="#contact">Contact</a>
+</nav>
+
+<div class="container" id="about">
+<h2>Welcome</h2>
+<p>Garura Icyatakaye ni urubuga rufasha abantu kubona ibyangombwa cyangwa ibintu byabo byatakaye mu Rwanda.</p>
+<p>Niba wataye ikintu cyangwa watoraguye ikintu, twandikire tugufashe kugishakira nyiracyo.</p>
+</div>
+
+<div class="container" id="report">
+<h2>Menyekanisha icyatakaye - Report Lost or Found Item</h2>
+<!-- Paste your Google Form iframe here -->
+<iframe 
+src="https://docs.google.com/forms/d/e/1FAIpQLSdAxiZUtVuidAr7Z8baRZE15OT2KEajfMUhKxZks0xmL85j2Q/viewform?embedded=true" 
+width="100%" 
+height="1500" 
+frameborder="0" 
+marginheight="0" 
+marginwidth="0">
+Loading…
+</iframe>
+</div>
+
+<div class="container" id="contact">
+<h2>Contact</h2>
+<p>Email: garuraicyatakaye@gmail.com</p>
+<p>Instagram: @garuraicyatakaye</p>
+<p>Facebook: Garura Icyatakaye</p>
+</div>
+
+<footer>
+<p>Garura Icyatakaye © 2026</p>
+</footer>
+
+const sheetURL = "https://opensheet.elk.sh/YOUR_SHEET_ID/Sheet1";
+
+function getImageUrl(driveLink) {
+  const match = driveLink.match(/\/d\/(.*?)\//);
+  if (match && match[1]) {
+    return "https://drive.google.com/uc?export=view&id=" + match[1];
+  }
+  return driveLink;
+}
+
+fetch(sheetURL)
+.then(res => res.json())
+.then(data => {
+
+let output = "";
+
+data.reverse().forEach(item => {
+
+output += `
+<div style="border:1px solid #ccc; padding:10px; margin:10px;">
+<p><b>Type:</b> ${item.Type}</p>
+<p><b>Item:</b> ${item["Item Description"]}</p>
+<p><b>Location:</b> ${item.Location}</p>
+<img src="${getImageUrl(item["Link y’ifoto (Image link)"])}" width="200">
+</div>
+`;
+
+});
+
+document.getElementById("items").innerHTML = output;
+
+});
+
+</body>
+</html>
